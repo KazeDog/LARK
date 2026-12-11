@@ -1,0 +1,43 @@
+# Radical C-H regioselectivity activation free-energy (DeltaG_TS) regression on Li/Hong.
+run_name: li_hong
+data:
+  data_root: ${DATA_ROOT}/li_hong
+  molecule_store: ${DATA_ROOT}/li_hong/molecule_store.pkl
+  train_csv: ${DATA_ROOT}/li_hong/train_split.csv
+  valid_csv: ${DATA_ROOT}/li_hong/val_split.csv
+  test_csv: ${DATA_ROOT}/li_hong/test_split.csv
+  target_column: selectivity
+save_dir: ${RESULTS_ROOT}/finetune
+pretrain_path: ${PROJECT_ROOT}/checkpoints/best.pt
+freeze_pretrained: false
+gpu: 0
+seed: 42
+deterministic: false
+epochs: 200
+early_stop_patience: 25
+early_stop_min_delta: 1.0e-4
+batch_size: 32
+num_workers: 0
+lr: 1.0e-4
+weight_decay: 1.0e-5
+test_every_epoch: false
+reaction_repr_mode: center
+center_source: auto
+model:
+  backbone_type: hypergraph
+  mol_embed_dim: 256
+  mol_num_kernel: 256
+  mol_num_heads: 16
+  mol_num_layers: 6
+  mol_hidden_size: 256
+  hg_embed_dim: 256
+  hg_num_heads: 16
+  hg_layers: 6
+  head_hidden_dim: 512
+  dropout: 0.2
+  use_aux_edge_features: true
+  aux_fusion: attention
+  aux_num_heads: 8
+loss:
+  uncertainty: true
+  target_key: selectivity

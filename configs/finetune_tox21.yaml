@@ -1,0 +1,39 @@
+# Multi-task molecular toxicity classification on Tox21 (12 assay targets).
+dataset: tox21
+task_type: classification
+selection_metric: validation_roc_auc
+run_name: tox21
+data:
+  data_root: ${DATA_ROOT}/tox21
+  train_csv: ${DATA_ROOT}/tox21/train.csv
+  valid_csv: ${DATA_ROOT}/tox21/valid.csv
+  test_csv: ${DATA_ROOT}/tox21/test.csv
+  molecule_store: ${DATA_ROOT}/tox21/molecule_store.mdb
+  manifest: ${DATA_ROOT}/tox21/manifest.json
+save_dir: ${RESULTS_ROOT}/finetune
+pretrain_path: ${PROJECT_ROOT}/checkpoints/best.pt
+variant: pretrained_finetune
+gpu: 0
+seed: 42
+deterministic: false
+epochs: 100
+early_stop_patience: 20
+early_stop_min_delta: 1.0e-4
+batch_size: 32
+num_workers: 0
+lr: 1.0e-4
+weight_decay: 1.0e-5
+class_balance: true
+classification_threshold: 0.5
+gradient_clip_norm: 1.0
+loss:
+  pos_weight: auto
+  max_pos_weight: 100.0
+model:
+  mol_embed_dim: 256
+  mol_num_kernel: 256
+  mol_num_heads: 16
+  mol_num_layers: 6
+  mol_hidden_size: 256
+  head_hidden_dim: 256
+  dropout: 0.1
